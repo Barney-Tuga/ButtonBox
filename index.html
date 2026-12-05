@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#111827">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<title>Button Box</title>
+</head>
+<body>
+<header>
+  <select id="colSel" aria-label="Coleção"></select>
+  <button id="colMenu" class="icon" aria-label="Gerir coleções">⚙️</button>
+  <button id="editToggle" class="icon" aria-label="Modo edição">✏️</button>
+</header>
+<div id="bar" hidden>
+  <button id="stopAll">⏹ Parar tudo</button>
+  <label>Saída: <select id="sink"></select></label>
+</div>
+<main id="grid"></main>
+<button id="fab" hidden>＋</button>
+
+<dialog id="btnDlg">
+  <form method="dialog" id="btnForm">
+    <h3 id="btnTitle">Botão</h3>
+    <label>Nome <input id="bName" required maxlength="30"></label>
+    <label>Emoji <input id="bEmoji" maxlength="4" placeholder="🔔"></label>
+    <label>Cor <input id="bColor" type="color" value="#2563eb"></label>
+    <label>Som <input id="bFile" type="file" accept="audio/*"></label>
+    <small id="bFileName"></small>
+    <label class="row"><input id="bLoop" type="checkbox"> Repetir (loop)</label>
+    <div class="actions">
+      <button type="button" id="bDelete" class="danger">Apagar</button>
+      <button type="button" id="bCancel">Cancelar</button>
+      <button type="submit" class="primary">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="colDlg">
+  <form method="dialog" id="colForm">
+    <h3>Coleções</h3>
+    <label>Nome <input id="cName" required maxlength="30"></label>
+    <div class="actions">
+      <button type="button" id="cNew">Nova</button>
+      <button type="button" id="cRename">Renomear</button>
+      <button type="button" id="cDelete" class="danger">Apagar</button>
+    </div>
+    <div class="actions"><button type="button" id="cClose" class="primary">Fechar</button></div>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

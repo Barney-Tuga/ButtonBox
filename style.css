@@ -1,0 +1,31 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#111827;color:#f9fafb;font-family:system-ui,sans-serif;min-height:100dvh;padding-bottom:90px;user-select:none}
+header{position:sticky;top:0;z-index:5;display:flex;gap:8px;padding:10px;padding-top:max(10px,env(safe-area-inset-top));background:#111827}
+select,input,button{font:inherit;border-radius:10px;border:1px solid #374151;background:#1f2937;color:inherit;padding:10px}
+#colSel{flex:1;min-width:0}
+.icon{width:46px;padding:0}
+.icon.on{background:#f59e0b}
+#bar{display:flex;gap:8px;padding:0 10px 10px;align-items:center;font-size:.85rem}
+#bar label{flex:1;display:flex;gap:6px;align-items:center;min-width:0}
+#bar select{flex:1;min-width:0;padding:8px}
+#grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 10px}
+@media(min-width:600px){#grid{grid-template-columns:repeat(4,1fr)}}
+.pad{position:relative;aspect-ratio:1;border:0;border-radius:18px;color:#fff;font-weight:700;font-size:1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;text-shadow:0 1px 3px #0008;box-shadow:0 4px 0 #0006;transition:transform .05s}
+.pad:active,.pad.playing{transform:translateY(3px);box-shadow:0 1px 0 #0006;filter:brightness(1.25)}
+.pad .e{font-size:2.2rem}
+.pad .n{word-break:break-word;text-align:center}
+.pad.editing::after{content:"✏️";position:absolute;top:6px;right:8px;font-size:.9rem}
+.empty{grid-column:1/-1;text-align:center;color:#9ca3af;padding:40px 10px}
+#fab{position:fixed;right:18px;bottom:max(18px,env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:0;background:#22c55e;font-size:2rem;color:#fff;box-shadow:0 4px 12px #0008}
+dialog{border:0;border-radius:16px;background:#1f2937;color:#f9fafb;width:min(92vw,400px);padding:16px}
+dialog::backdrop{background:#000a}
+dialog form{display:flex;flex-direction:column;gap:10px}
+dialog label{display:flex;flex-direction:column;gap:4px;font-size:.85rem}
+dialog label.row{flex-direction:row;align-items:center}
+dialog input[type=color]{height:44px;padding:2px}
+h3{margin:0}
+.actions{display:flex;gap:8px}
+.actions button{flex:1}
+.primary{background:#2563eb;border-color:#2563eb}
+.danger{background:#dc2626;border-color:#dc2626}
+small{color:#9ca3af}
