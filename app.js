@@ -23,7 +23,7 @@ const put = (s, v) => tx(s, 'readwrite', o => o.put(v));
 const del = (s, k) => tx(s, 'readwrite', o => o.delete(k));
 
 // ---- State ----
-let collections = [], buttons = [], current = null, editMode = false, editing = null;
+let collections = [], buttons = [], current = null, editing = null;
 const players = new Map(); // button id -> {audio, url}
 let sinkId = localStorage.getItem('sink') || '';
 
@@ -48,18 +48,21 @@ function render() {
   const grid = $('grid');
   grid.innerHTML = '';
   const list = buttons.filter(b => b.collectionId === current);
-  if (!list.length) grid.innerHTML = `<div class="empty">Sem botões.<br>Ativa o modo edição ✏️ e carrega em ＋</div>`;
+  if (!list.length) grid.innerHTML = `<div class="empty">Sem botões.<br>Carrega em ＋ para adicionar um botão</div>`;
   for (const b of list) {
-    const el = document.createElement('button');
-    el.className = 'pad' + (editMode ? ' editing' : '') + (players.has(b.id) ? ' playing' : '');
+    const on = players.has(b.id);
+    const el = document.createElement('div');
+    el.className = 'pad' + (on ? ' playing' : '');
     el.style.background = b.color;
-    el.innerHTML = `<span class="e">${esc(b.emoji || '🔊')}</span><span class="n">${esc(b.name)}</span>`;
-    el.onclick = () => editMode ? openBtn(b) : play(b);
+    el.innerHTML = `<span class="e">${esc(b.emoji || '🔊')}</span><span class="n">${esc(b.name)}</span>
+      <div class="ctrls"><button class="c play" aria-label="${on ? 'Parar' : 'Iniciar'}">${on ? '⏹' : '▶'}</button><button class="c edit" aria-label="Editar">✎</button></div>`;
+    const toggle = () => on ? stop(b.id) : play(b);
+    el.onclick = () => play(b);
+    el.querySelector('.play').onclick = e => { e.stopPropagation(); toggle(); };
+    el.querySelector('.edit').onclick = e => { e.stopPropagation(); openBtn(b); };
     grid.appendChild(el);
   }
-  $('fab').hidden = !editMode;
   $('bar').hidden = false;
-  $('editToggle').classList.toggle('on', editMode);
 }
 
 // ---- Playback ----
@@ -157,8 +160,6 @@ $('cDelete').onclick = async () => {
   current = null;
   $('colDlg').close(); await load();
 };
-
-$('editToggle').onclick = () => { editMode = !editMode; render(); };
 
 (async () => {
   db = await open();
