@@ -165,5 +165,5 @@ $('editToggle').onclick = () => { editMode = !editMode; render(); };
   await load();
   loadSinks();
   if (navigator.storage?.persist) navigator.storage.persist();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update());
 })();
