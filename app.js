@@ -1,5 +1,13 @@
 'use strict';
 const $ = id => document.getElementById(id);
+const svg = d => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  play: svg('<path d="M8 5.5v13a1 1 0 001.5.86l10.5-6.5a1 1 0 000-1.72L9.5 4.64A1 1 0 008 5.5z"/>'),
+  pause: svg('<rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/>'),
+  stop: svg('<rect x="6" y="6" width="12" height="12" rx="2.5"/>'),
+  edit: svg('<path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>'),
+};
+const COLORS = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#14b8a6', '#2563eb', '#7c5cff', '#d946ef', '#ec4899', '#64748b'];
 
 // ---- IndexedDB ----
 let db;
@@ -55,8 +63,8 @@ function render() {
     const el = document.createElement('div');
     el.className = 'pad' + (on ? ' playing' : '');
     el.style.background = b.color;
-    el.innerHTML = `<span class="e">${esc(b.emoji || '🔊')}</span><span class="n">${esc(b.name)}</span>
-      <div class="ctrls"><button class="c play" aria-label="${on ? 'Parar' : 'Iniciar'}">${on ? '⏹' : '▶'}</button><button class="c edit" aria-label="Editar">✎</button></div>`;
+    el.innerHTML = `${on ? '<i class="eq"><b></b><b></b><b></b></i>' : ''}<span class="e">${esc(b.emoji || '🔊')}</span><span class="n">${esc(b.name)}</span>
+      <div class="ctrls"><button class="c play" aria-label="${on ? 'Parar' : 'Iniciar'}">${on ? ICON.stop : ICON.play}</button><button class="c edit" aria-label="Editar">${ICON.edit}</button></div>`;
     const toggle = () => {
       const p = players.get(b.id);
       if (!p) play(b);
@@ -103,11 +111,12 @@ function updatePlayer() {
   const b = buttons.find(x => x.id === nowId);
   const a = players.get(nowId)?.audio;
   const dur = a && isFinite(a.duration) ? a.duration : 0;
-  $('pName').textContent = b ? `${b.emoji || '🔊'} ${b.name}` : 'Nenhum som selecionado';
+  $('pName').textContent = b ? `${b.emoji || '🔊'} ${b.name}` : 'Escolhe um som';
   $('pTime').textContent = `${fmt(a?.currentTime || 0)} / ${fmt(dur)}`;
   if (!seeking) $('pSeek').value = dur ? (a.currentTime / dur) * 1000 : 0;
+  $('pSeek').style.setProperty('--p', $('pSeek').value / 10 + '%');
   $('pSeek').disabled = !a;
-  $('pPlay').textContent = a && !a.paused ? '⏸' : '▶';
+  $('pPlay').innerHTML = a && !a.paused ? ICON.pause : ICON.play;
   $('pStop').disabled = !a;
   $('player').classList.toggle('active', !!a && !a.paused);
   if ('mediaSession' in navigator) navigator.mediaSession.metadata = b ? new MediaMetadata({ title: b.name, artist: 'Button Box' }) : null;
@@ -119,11 +128,15 @@ $('pPlay').onclick = () => {
 };
 $('pStop').onclick = () => nowId != null && stop(nowId);
 $('pSeek').oninput = e => {
+  e.target.style.setProperty('--p', e.target.value / 10 + '%');
   const a = players.get(nowId)?.audio;
   if (a && isFinite(a.duration)) { seeking = true; a.currentTime = (e.target.value / 1000) * a.duration; }
 };
 $('pSeek').onchange = () => { seeking = false; };
 $('pVol').value = volume;
+$('pStop').innerHTML = ICON.stop;
+$('swatches').innerHTML = COLORS.map(c => `<button type="button" class="sw" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join('');
+$('swatches').onclick = e => { if (e.target.dataset.c) $('bColor').value = e.target.dataset.c; };
 $('pVol').oninput = e => {
   volume = Number(e.target.value); localStorage.setItem('vol', volume);
   players.forEach(p => { p.audio.volume = volume; });

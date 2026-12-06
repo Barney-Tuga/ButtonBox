@@ -11,24 +11,25 @@
 </head>
 <body>
 <header>
+  <div class="logo" aria-hidden="true"><span></span></div>
   <select id="colSel" aria-label="Coleção"></select>
-  <button id="colMenu" class="icon" aria-label="Gerir coleções">⚙️</button>
+  <button id="colMenu" class="icon" aria-label="Gerir coleções"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
 </header>
 <div id="bar" hidden>
-  <button id="stopAll">⏹ Parar tudo</button>
+  <button id="stopAll"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>Parar tudo</button>
   <label>Saída: <select id="sink"></select></label>
 </div>
 <main id="grid"></main>
 <footer id="player">
   <input id="pSeek" type="range" min="0" max="1000" value="0" step="1" disabled aria-label="Posição">
   <div class="prow">
-    <div class="pinfo"><div id="pName">Nenhum som selecionado</div><small id="pTime">0:00 / 0:00</small></div>
+    <div class="pinfo"><div id="pName">Escolhe um som</div><small id="pTime">0:00 / 0:00</small></div>
     <input id="pVol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
-    <button id="pStop" aria-label="Parar" disabled>⏹</button>
-    <button id="pPlay" class="pp" aria-label="Play/Pausa">▶</button>
+    <button id="pStop" aria-label="Parar" disabled></button>
+    <button id="pPlay" class="pp" aria-label="Play/Pausa"></button>
   </div>
 </footer>
-<button id="fab" aria-label="Novo botão">＋</button>
+<button id="fab" aria-label="Novo botão"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 
 <dialog id="btnDlg">
   <form method="dialog" id="btnForm">
@@ -36,6 +37,7 @@
     <label>Nome <input id="bName" required maxlength="30"></label>
     <label>Emoji <input id="bEmoji" maxlength="4" placeholder="🔔"></label>
     <label>Cor <input id="bColor" type="color" value="#2563eb"></label>
+    <div id="swatches"></div>
     <label>Som <input id="bFile" type="file" accept="audio/*"></label>
     <small id="bFileName"></small>
     <label class="row"><input id="bLoop" type="checkbox"> Repetir (loop)</label>
